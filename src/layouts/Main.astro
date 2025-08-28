@@ -1,0 +1,75 @@
+---
+import { ClientRouter } from "astro:transitions";
+import { SEO } from "astro-seo";
+import { Tooltips } from "astro-tooltips";
+import '../styles/global.css'
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+    title: string;
+    description: string;
+    image?: string;
+    article?: any;
+}
+
+const {
+    title: _title,
+    description,
+    image = `${Astro.url.origin}/assets/images/og.png`,
+    article
+} = Astro.props;
+
+const title = `${_title} | Luc'HACK`;
+const canonical = Astro.url.href;
+---
+
+<!doctype html>
+<html lang="fr" dir="ltr" class="h-full">
+<head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+
+    <Tooltips placement="top" />
+    <SEO
+        {title}
+        {description}
+        {canonical}
+        openGraph={{
+            basic: {
+                title,
+                type: "website",
+                image,
+                url: canonical,
+            },
+            optional: {
+                description,
+                locale: "fr",
+            },
+            article,
+        }}
+        twitter={{
+            card: "summary_large_image",
+            creator: "@djlucase",
+            title,
+            image,
+            description,
+        }}
+    />
+
+    <ClientRouter />
+</head>
+
+<body class="bg-background-0">
+<Header />
+
+<main class="container mx-auto">
+    <slot />
+</main>
+
+<Footer />
+</body>
+</html>
